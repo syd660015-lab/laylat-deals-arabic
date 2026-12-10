@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071813">
+  <meta name="description" content="ليلة الصفقات — لعبة عقارات عربية لشخصين على الجهاز نفسه.">
+  <title>ليلة الصفقات — مونوبولي عربية</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="ليلة الصفقات، الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 34V14h6l10 13 10-13h6v20h-7V24l-9 11-9-11v10z"/><circle cx="39" cy="9" r="4"/></svg></span>
+        <span class="brand-copy"><strong>ليلة الصفقات</strong><small>نسخة الطاولة العربية</small></span>
+      </a>
+      <div class="top-meta"><span class="live-light"></span><span>لعب محلي لشخصين</span><i></i><span>الرصيد الافتراضي: م</span></div>
+      <div class="top-actions">
+        <button class="ghost-icon" id="rulesBtn" aria-label="قواعد اللعب" title="قواعد اللعب"><span>؟</span></button>
+        <button class="ghost-icon" id="newGameBtn" aria-label="بدء لعبة جديدة" title="لعبة جديدة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-14.8-4L3 10m0 0V5m0 5h5M4 13a8.1 8.1 0 0 0 14.8 4L21 14m0 0v5m0-5h-5"/></svg></button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero-row" aria-label="تعريف اللعبة">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> طاولة واحدة · منافسة ودّية</div>
+          <h1>المدينة لمن <em>يحسن اللعب.</em></h1>
+          <p>ارمِ النرد، اقتنِ الشوارع، وابنِ إمبراطوريتك العقارية خطوةً بخطوة.</p>
+        </div>
+        <div class="round-panel">
+          <span class="round-label">المباراة</span>
+          <strong id="roundBadge">الجولة ١</strong>
+          <span class="round-divider"></span>
+          <span class="round-status"><i></i><span id="saveStatus">الحفظ التلقائي يعمل</span></span>
+        </div>
+      </section>
+
+      <section class="game-layout" aria-label="لوحة لعبة ليلة الصفقات">
+        <div class="board-column">
+          <div class="board-head">
+            <div><span class="section-kicker">لوحة اللعب</span><h2>القاهرة وما حولها</h2></div>
+            <div class="board-key"><span><i class="key-dot key-one"></i> اللاعب الأول</span><span><i class="key-dot key-two"></i> اللاعب الثاني</span></div>
+          </div>
+          <div class="board-frame">
+            <div class="board" id="board" role="grid" aria-label="لوحة من أربعين خانة"></div>
+          </div>
+          <div class="board-caption"><span class="caption-star">✦</span><span>ابنِ ثروتك، صفقةً بعد صفقة</span><span class="caption-rule"></span><span class="caption-muted">نسخة منزلية عربية</span></div>
+        </div>
+
+        <aside class="control-column" aria-label="لوحة التحكم">
+          <section class="players-card panel">
+            <div class="panel-heading"><div><span class="section-kicker">على الطاولة الآن</span><h2>اللاعبون</h2></div><span class="players-count">٠٢</span></div>
+            <div id="players" class="players-list"></div>
+          </section>
+
+          <section class="turn-card panel" id="turnCard">
+            <div class="turn-topline"><span class="turn-live"><i></i><span id="turnLabel">دور اللاعب الأول</span></span><span class="turn-number" id="turnNumber">الدور ١</span></div>
+            <div class="turn-message"><span class="action-mark" aria-hidden="true">✧</span><div><h3 id="actionTitle">ارمِ النرد لتبدأ</h3><p id="actionText">خطوتك الأولى قد تصنع صفقة العمر.</p></div></div>
+            <div class="dice-row" aria-label="نتيجة النرد">
+              <div class="die" id="die1" aria-label="النرد الأول">1</div>
+              <div class="dice-plus">+</div>
+              <div class="die" id="die2" aria-label="النرد الثاني">1</div>
+              <div class="dice-total"><small>المجموع</small><strong id="diceTotal">٢</strong></div>
+            </div>
+            <button class="primary-btn" id="rollBtn"><span class="btn-icon">⚄</span><span id="rollLabel">ارمِ النرد</span><span class="btn-arrow">←</span></button>
+            <div class="decision-actions" id="buyActions" hidden>
+              <button class="primary-btn buy-btn" id="buyBtn"><span>اشترِ العقار</span><span class="btn-arrow">←</span></button>
+              <button class="secondary-btn" id="skipBtn">تجاوز الشراء</button>
+            </div>
+            <div class="decision-actions" id="jailActions" hidden>
+              <button class="primary-btn buy-btn" id="payJailBtn"><span>ادفع ٥٠ م واخرج</span><span class="btn-arrow">←</span></button>
+            </div>
+            <div class="decision-actions" id="endActions" hidden>
+              <button class="primary-btn" id="endTurnBtn"><span id="endTurnLabel">إنهاء الدور</span><span class="btn-arrow">←</span></button>
+              <button class="secondary-btn build-btn" id="buildBtn" hidden>طوّر هذا العقار</button>
+            </div>
+            <div class="turn-footnote" id="turnFootnote"><span>◆</span> يمر الدور بالتناوب بين اللاعبين</div>
+          </section>
+
+          <section class="activity-card panel">
+            <div class="panel-heading activity-heading"><div><span class="section-kicker">ما يحدث الآن</span><h2>سجل الصفقات</h2></div><span class="activity-mark" aria-hidden="true">↺</span></div>
+            <div class="activity-list" id="activity" aria-live="polite"></div>
+          </section>
+          <div class="bottom-note"><span>⌁</span> تقدّمك محفوظ تلقائيًا على هذا الجهاز</div>
+        </aside>
+      </section>
+      <footer class="footer"><span>ليلة الصفقات <b>·</b> لعبة طاولة عربية</span><span>صُمّمت لتُلعَب مع الأصدقاء <i>✦</i></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="rulesModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+      <button class="modal-close" data-close="rulesModal" aria-label="إغلاق">×</button>
+      <div class="modal-kicker">دليل اللعب</div>
+      <h2 id="rulesTitle">صفقات كبيرة، قواعد سهلة.</h2>
+      <p class="modal-intro">نسخة سريعة لشخصين على الجهاز نفسه. مرّر الجهاز بينكما بعد كل دور.</p>
+      <ol class="rules-list">
+        <li><b>ابدأ الجولة:</b> ارمِ نردين وتحرك بعدد الخانات الظاهر. تحصل على ٢٠٠ م عند عبور البداية.</li>
+        <li><b>امتلك المدينة:</b> اشترِ العقارات غير المملوكة. من يهبط على عقار خصمه يدفع الإيجار.</li>
+        <li><b>طوّر ممتلكاتك:</b> بعد امتلاك مجموعة اللون كاملة، طوّر عقاراتها إلى منازل ثم فندق لرفع الإيجار.</li>
+        <li><b>المفاجآت واردة:</b> بطاقات الحظ والمجتمع والضرائب والسجن تغيّر مجرى اللعب. الرمية المزدوجة تمنح دورًا إضافيًا.</li>
+        <li><b>الفوز:</b> تنتهي المباراة عندما يصبح رصيد أحد اللاعبين سالبًا. يمكنك بدء مباراة جديدة في أي وقت.</li>
+      </ol>
+      <p class="modal-note">قواعد منزلية مبسّطة؛ لا تشمل المزاد أو الرهن. المبالغ وحدات لعب افتراضية وليست عملة حقيقية.</p>
+      <button class="primary-btn modal-ok" data-close="rulesModal">فهمت، لنلعب</button>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="newGameModal" hidden>
+    <section class="modal compact-modal" role="dialog" aria-modal="true" aria-labelledby="newGameTitle">
+      <button class="modal-close" data-close="newGameModal" aria-label="إغلاق">×</button>
+      <div class="modal-kicker">بدء من جديد</div>
+      <h2 id="newGameTitle">هل نبدأ مباراة جديدة؟</h2>
+      <p class="modal-intro">سيُمسح تقدّم هذه المباراة وأملاك اللاعبين من هذا الجهاز.</p>
+      <div class="modal-actions"><button class="secondary-btn" data-close="newGameModal">إلغاء</button><button class="primary-btn" id="confirmNewGame">ابدأ مباراة جديدة</button></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
